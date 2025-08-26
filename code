@@ -1,0 +1,41 @@
+CODE FOR Main Function Block Diagram : 
+
+PROGRAM FBD
+VAR
+	PumpActivateBlock	:RS;
+	Valve1 				: BOOL;
+	Valve2				: BOOL;
+	Valve3				: BOOL;
+	AutomaticManuel		:BOOL;   // Value = 0--> MANUAL MODE or Value  =1 --> Automatic Mode
+	Emgc				:BOOL;
+	Overload			:BOOL;
+	PumpOut				:BOOL;
+	ManualStart			:BOOL;
+	AutoStart			:BOOL;
+	MotorSTOP			:BOOL;
+	
+	PressureSensor		:INT;
+	LevelSensor			:INT;
+	Pressure_Preset		:INT;
+	Level_Preset		:INT;
+	PumpLampIndicator : BOOL;
+	
+
+	PumpIndicator: BlinkerLadder;	
+END_VAR
+
+CODE For Blink Ladder Timer : 
+
+FUNCTION_BLOCK BlinkerLadder
+VAR_INPUT
+	PumpOn : BOOL;
+	BlinkTime : TIME;
+END_VAR
+
+VAR_OUTPUT
+	LampOut: BOOL;
+	
+END_VAR
+VAR
+	Blinker: TON;
+END_VAR
